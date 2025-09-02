@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rumah Sakit</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <!-- Feather Icons -->
+  <script src="https://unpkg.com/feather-icons"></script>
+
+  <!-- CSS Eksternal -->
+  <link rel="stylesheet" href="GAYA.css">
+
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #ffafcc, #ffc8dd); /* gradasi pink */
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar {
+      background-color: #ff69b4; /* pink terang */
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .navbar a {
+      color: white;
+      text-decoration: none;
+      margin: 0 12px;
+      font-weight: 600;
+    }
+
+    .navbar a:hover {
+      text-decoration: underline;
+    }
+
+    .navbar-logo {
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .Formulir {
+      max-width: 600px;
+      margin: 40px auto;
+      background: #fff;
+      padding: 25px 30px;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+    }
+
+    .Formulir h1 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #ff4da6;
+    }
+
+    input {
+      width: 100%;
+      padding: 8px 10px;
+      margin: 6px 0 14px;
+      border: 1px solid #ff9ec6;
+      border-radius: 6px;
+      outline: none;
+      transition: 0.3s;
+    }
+
+    input:focus {
+      border-color: #ff4da6;
+      box-shadow: 0 0 6px rgba(255, 77, 166, 0.4);
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 6px;
+      background-color: #ff4da6;
+      color: white;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #e03e91;
+    }
+
+    /* Hasil output */
+    #gatau {
+      max-width: 600px;
+      margin: 30px auto;
+      background-color: #fff0f5;
+      border-left: 6px solid #ff69b4;
+      padding: 20px 30px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      color: #333;
+    }
+
+    #gatau h2 {
+      margin-top: 0;
+      color: #ff4da6;
+      font-size: 20px;
+      border-bottom: 1px solid #eee;
+      padding-bottom: 10px;
+    }
+
+    #gatau p {
+      margin: 8px 0;
+      line-height: 1.5;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- ==================== Navbar ==================== -->
+  <nav class="navbar">
+    <a href="#" class="navbar-logo">Rumah Sakit</a>
+    <div class="navbar-nav">
+      <a href="Home.html">Home</a>
+      <a href="Tentang Kami.html">Tentang Kami</a>
+      <a class="tombol" href="Layanan.html">Layanan</a>
+      <a href="Kontak.html">Kontak</a>
+      <a href="Raisya.html">Biodata</a>
+    </div>
+  </nav>
+
+  <!-- ==================== Formulir ==================== -->
+  <div class="Formulir">
+    <h1>Formulir Pendaftaran Pasien</h1>
+
+    <form id="FormSaya">
+      <label>Nama Lengkap:</label>
+      <input type="text" id="saya" required>
+
+      <label>Umur:</label>
+      <input type="text" id="paw" required>
+
+      <label>Alamat:</label>
+      <input type="text" id="pow" required>
+
+      <label>Jenis Kelamin:</label>
+      <input type="text" id="piw" required>
+
+      <label>Golongan Darah:</label>
+      <input type="text" id="puw" required>
+
+      <label>Kontak Darurat:</label>
+      <input type="number" id="pew" required>
+
+      <label>Diagnosis:</label>
+      <input type="text" id="aaa" required>
+
+      <label>No. Identitas:</label>
+      <input type="number" id="iii" required>
+
+      <button type="submit">Kirim</button>
+    </form>
+  </div>
+
+  <!-- ==================== Hasil Output ==================== -->
+  <div id="gatau" style="display:none;"></div>
+
+  <!-- ==================== Script JavaScript ==================== -->
+  <script>
+    const form = document.getElementById("FormSaya");
+    const hasil = document.getElementById("gatau");
+
+    form.addEventListener("submit", function (event) {
+      event.preventDefault();
+
+      const nama = document.getElementById("saya").value;
+      const tanggal_lahir = document.getElementById("paw").value;
+      const Alamat = document.getElementById("pow").value;
+      const jenis_kelamin = document.getElementById("piw").value;
+      const goldar = document.getElementById("puw").value;
+      const kontak_darurat = document.getElementById("pew").value;
+      const diagnosis = document.getElementById("aaa").value;
+      const no_identitas = document.getElementById("iii").value;
+
+      hasil.style.display = "block";
+      hasil.innerHTML = `
+        <h2>DATA PRIBADI</h2>
+        <p><b>Nama Lengkap:</b> ${nama}</p>
+        <p><b>Umur:</b> ${tanggal_lahir} tahun</p>
+        <p><b>Alamat:</b> ${Alamat}</p>
+        <p><b>Jenis Kelamin:</b> ${jenis_kelamin}</p>
+        <p><b>Golongan Darah:</b> ${goldar}</p>
+        <p><b>Kontak Darurat:</b> ${kontak_darurat}</p>
+        <p><b>Diagnosis:</b> ${diagnosis}</p>
+        <p><b>No. Identitas:</b> ${no_identitas}</p>
+      `;
+    });
+  </script>
+</body>
+</html>
